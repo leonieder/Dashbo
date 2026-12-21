@@ -1,75 +1,150 @@
 <!doctype html>
-<html>
+<html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="./output.css" rel="stylesheet">
+  <title>Dashboard – Startseite</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script> //farbpalette
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ocean: {
-                            50: '#f0f7f9',
-                            100: '#e1eff3',
-                            200: '#c3dfeb',
-                            300: '#95c6db',
-                            400: '#5ea5c4',
-                            500: '#3c88a8',
-                            600: '#2d6d8a',
-                            700: '#285871',
-                            800: '#254a5d',
-                            900: '#1b3443',
-                            950: '#0f202b',
-                        },
-                        slate: {
-                            850: '#15202b',
-                        }
-                    }
-                }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              50: '#f0f7f9',
+              100: '#e1eff3',
+              200: '#c3dfeb',
+              300: '#95c6db',
+              400: '#5ea5c4',
+              500: '#3c88a8',
+              600: '#2d6d8a',
+              700: '#285871',
+              800: '#254a5d',
+              900: '#1b3443',
+              950: '#0f202b',
+            },
+            slate: {
+              850: '#15202b',
             }
+          }
         }
-    </script>
-
-
+      }
+    }
+  </script>
 </head>
-<body class="bg-ocean-900 b text-white flex flex-col">
-  <h1 class="text-3xl font-bold text-align-center mt-8 text-center">
-    Willkommen USER
-  </h1>
-<!-- Navigation -->  
-  <aside class=" flex flex-col fixed top-0 left-0 w-64 h-screen bg-ocean-800 text-white p-4">
-    <h2 class="text-xl font-bold mb-4">Übersicht</h2>
-    <ul>
-      <li><a href="startseite.php" class="block py-2 px-4 hover:bg-ocean-700 hover:rounded-xl">Startseite</a></li>
-      <li><a href="verlauf.php" class="block py-2 px-4 hover:bg-ocean-700 hover:rounded-xl">Verlauf</a></li>
-      <li><a href="empfehlungen.php" class="block py-2 px-4 hover:bg-ocean-700 hover:rounded-xl">Empfehlungen</a></li>
-    </ul>
+<body class="bg-ocean-950 text-ocean-50 antialiased min-h-screen">
+
+  <!-- Navigation -->
+  <aside class="fixed top-0 left-0 z-30 flex flex-col w-64 h-screen bg-ocean-900/95 border-r border-ocean-800/80 p-5">
+    <div class="flex items-center gap-3 px-2 mb-8">
+      <div class="flex items-center justify-center">
+        <img src="/public/LogoTransparent.png" alt="Logo" class="h-12 ">
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-wider text-ocean-300/80">Dashboard</p>
+        <h2 class="text-lg font-semibold leading-tight text-white">Übersicht</h2>
+      </div>
+    </div>
+
+    <nav class="space-y-1.5 text-sm font-medium">
+      <a href="startseite.php"
+         class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-ocean-700/80 text-white border border-ocean-500/30 transition">
+        <span>Startseite</span>
+      </a>
+      <a href="verlauf.php"
+         class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-ocean-200 hover:bg-ocean-800/90 hover:text-white transition">
+        <span>Verlauf</span>
+      </a>
+      <a href="empfehlungen.php"
+         class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-ocean-200 hover:bg-ocean-800/90 hover:text-white transition">
+        <span>Empfehlungen</span>
+      </a>
+    </nav>
 
   </aside>
 
-  <h2 class="text-2xl font-bold mb-4 text-center">Startseite</h2>
+  <!-- Hauptbereich -->
+  <main class="ml-64 p-6 lg:p-8 max-w-7xl">
+    <!-- Kopfzeile -->
+    <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-8">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-ocean-300/80 mb-1">Startseite</p>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          Willkommen, <span class="text-ocean-300">USER</span>
+        </h1>
+      </div>
+    </header>
 
-  <div class="grid grid-cols-4 gap-1 grid-auto-rows ml-64 p-8">
-    <div class=" rounded-md p-4 bg-ocean-600"> 
-      <h3 class="text-xl font-bold mb-2 text-center">Aktuelle Gäste</h3>
-    </div>
+    <!-- KPI-Karten -->
+    <section aria-label="Kennzahlen" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+      <div class="rounded-2xl bg-ocean-900/80 border border-ocean-800/90 p-5 shadow-lg shadow-ocean-950/40 hover:border-ocean-600/70 transition">
+        <p class="text-xs font-medium uppercase tracking-wider text-ocean-300">Aktuelle Gäste</p>
+        <p class="text-3xl font-bold text-white mt-2">–</p><!-- hier einfügen !-->
+        <p class="text-xs text-ocean-200/70 mt-2">Belegte Stellplätze / Einheiten</p>
+      </div>
 
-    <div class=" rounded-md p-4 bg-ocean-600">
-      <h3 class="text-xl font-bold mb-2 text-center">aktuelle Hunde</h3>
-    </div>
+      <div class="rounded-2xl bg-ocean-900/80 border border-ocean-800/90 p-5 shadow-lg shadow-ocean-950/40 hover:border-ocean-600/70 transition">
+        <p class="text-xs font-medium uppercase tracking-wider text-ocean-300">Aktuelle Hunde</p>
+        <p class="text-3xl font-bold text-white mt-2">–</p> <!-- hier einfügen !-->
+        <p class="text-xs text-ocean-200/70 mt-2">Registrierte Vierbeiner</p>
+      </div>
 
-    <div class="rounded-md p-4 bg-ocean-600">
-      <h3 class="text-xl font-bold mb-2 text-center">Durchschnittliche Aufenthaltsdauer</h3>
-    </div>
+      <div class="rounded-2xl bg-ocean-900/80 border border-ocean-800/90 p-5 shadow-lg shadow-ocean-950/40 hover:border-ocean-600/70 transition">
+        <p class="text-xs font-medium uppercase tracking-wider text-ocean-300">Ø Aufenthaltsdauer</p>
+        <p class="text-3xl font-bold text-white mt-2">– <span class="text-base font-normal text-ocean-300">Nächte</span></p> <!-- hier einfügen !-->
+        <p class="text-xs text-ocean-200/70 mt-2">Aktueller Zeitraum</p>
+      </div>
 
-    <div class="rounded-md p-4 bg-ocean-600">
-      <h3 class="text-xl font-bold mb-2 text-center">Anzahl der Frühstücksbestellungen</h3>
-    </div>
-  </div>
+      <div class="rounded-2xl bg-ocean-900/80 border border-ocean-800/90 p-5 shadow-lg shadow-ocean-950/40 hover:border-ocean-600/70 transition">
+        <p class="text-xs font-medium uppercase tracking-wider text-ocean-300">Frühstücksbestellungen</p>
+        <p class="text-3xl font-bold text-white mt-2">–</p> <!-- hier einfügen !-->
+        <p class="text-xs text-ocean-200/70 mt-2">Für morgen vorgemerkt</p>
+      </div>
+    </section>
 
+    <!-- Diagramm-Grid -->
+    <section aria-label="Auswertungen" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <article class="rounded-2xl bg-ocean-900/80 border border-ocean-800/90 p-6 shadow-lg shadow-ocean-950/40">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-semibold text-white">Aktuelle Gäste</h3>
+          <span class="text-xs text-ocean-300/80">Verlauf</span>
+        </div>
+        <div id="chart-gaeste" class="h-64 rounded-xl bg-ocean-950/60 border border-dashed border-ocean-700/70 flex items-center justify-center text-sm text-ocean-300/70">
+          Diagramm einfügen
+        </div>
+      </article>
 
+      <article class="rounded-2xl bg-ocean-900/80 border border-ocean-800/90 p-6 shadow-lg shadow-ocean-950/40">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-semibold text-white">Woher kommen Ihre Kunden?</h3>
+          <span class="text-xs text-ocean-300/80">Herkunft</span>
+        </div>
+        <div id="chart-herkunft" class="h-64 rounded-xl bg-ocean-950/60 border border-dashed border-ocean-700/70 flex items-center justify-center text-sm text-ocean-300/70">
+          Diagramm einfügen
+        </div>
+      </article>
+
+      <article class="rounded-2xl bg-ocean-900/80 border border-ocean-800/90 p-6 shadow-lg shadow-ocean-950/40">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-semibold text-white">Aktuelle Auslastung</h3>
+          <span class="text-xs text-ocean-300/80">In %</span>
+        </div>
+        <div id="chart-auslastung" class="h-64 rounded-xl bg-ocean-950/60 border border-dashed border-ocean-700/70 flex items-center justify-center text-sm text-ocean-300/70">
+          Diagramm einfügen
+        </div>
+      </article>
+
+      <article class="rounded-2xl bg-ocean-900/80 border border-ocean-800/90 p-6 shadow-lg shadow-ocean-950/40">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-semibold text-white">An- und Abreisen</h3>
+          <span class="text-xs text-ocean-300/80">Tagesübersicht</span>
+        </div>
+        <div id="chart-anabreise" class="h-64 rounded-xl bg-ocean-950/60 border border-dashed border-ocean-700/70 flex items-center justify-center text-sm text-ocean-300/70">
+          Diagramm einfügen
+        </div>
+      </article>
+    </section>
+  </main>
 
 </body>
 </html>
