@@ -111,6 +111,7 @@
         </div>
         <div id="chart-gaeste" class="h-64 rounded-xl bg-ocean-950/60 border border-dashed border-ocean-700/70 flex items-center justify-center text-sm text-ocean-300/70">
           Diagramm einfügen
+            
         </div>
       </article>
 
